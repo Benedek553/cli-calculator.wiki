@@ -5,18 +5,22 @@ This document covers all installation options, system requirements, build method
 
 ## 1. Installation Methods
 
-### **Option 1 — Snap Store (Recommended)**
+### **Option 1 — Use official install script (Recommended)**
 
-Install directly from Snapcraft:
+Download and run script:
 
-```
-sudo snap install cli-calculator
+```bash
+curl -fsSL https://clicalculator.blob.core.windows.net/main/quick-install.sh -o install.sh
+chmod +x install.sh
+sudo ./install.sh
 ```
 
 Run:
 
-```
-cli-calculator
+```bash
+calculator
+# and
+calculator_gui
 ```
 
 ### **Option 2 — Download Prebuilt Release**
@@ -25,13 +29,13 @@ cli-calculator
 2. Make it executable:
 
 ```
-chmod +x calculator
+chmod +x calculator calculator_gui
 ```
 
 3. Move it into PATH:
 
 ```
-sudo mv calculator /usr/local/bin/
+sudo mv calculator calculator_gui /usr/local/bin/
 ```
 
 4. Verify:
@@ -39,7 +43,17 @@ sudo mv calculator /usr/local/bin/
 ```
 calculator --help
 ```
-
+## Option 3 — Install from Snap Store (Not recommended)
+### Install:
+```bash
+sudo snap install cli-calculator
+```
+### Run:
+```bash
+cli-calculator
+# and
+cli-calculator.gui
+```
 ---
 
 ## 2. Requirements
@@ -60,39 +74,21 @@ Executables are located in:
 
 ```
 build/src/calculator
+build/src/calculator_gui
 build/src/divisors
 ```
 
----
+### Running the Tools
 
-## 4. Running the Tools
-
-### Calculator
+#### Calculator
 
 ```
 ./build/src/calculator
 ```
 
-### Divisors tool
+#### Calculator GUI
 
 ```
 ./build/src/divisors
 ```
-
----
-
-## 5. Repository Structure (Summary)
-
-* `src/core/` — mathematical logic, parsing, converters
-* `src/app/` — interactive menu, CLI flag handlers
-* `src/tools/` — external executables
-* `src/main.cpp` — calculator entry point
-
----
-
-## 6. Notes
-
-* Both executables work offline and require no external dependencies
-* Colors can be disabled globally using `--no-color`
-
 ---
